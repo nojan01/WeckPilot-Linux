@@ -1,5 +1,7 @@
 # WeckPilot für Linux
 
+**Debian 13 mit GNOME unter Wayland (amd64)** · [Angepasste Version 1.0.5 herunterladen](https://github.com/nojan01/WeckPilot-Linux/releases/tag/v1.0.5-debian13-gnome-wayland)
+
 WeckPilot ist eine moderne Wecker-Anwendung für Linux. Mehrere Weckzeiten,
 Wochenpläne und eine sanft ansteigende Lautstärke lassen sich in einer
 kompakten Oberfläche verwalten. Die Farbgebung folgt dem Nebel-Thema: neblige

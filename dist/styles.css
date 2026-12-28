@@ -27,7 +27,7 @@
 }
 
 html, body {
-    background: transparent !important;
+    background: #181a1d;
     overflow: hidden;
 }
 
@@ -219,6 +219,11 @@ body {
     animation: blink 1s infinite;
 }
 
+/* Hinter dem offenen Alarmdialog keine sekündlichen Neuzeichnungen. */
+.app-container:has(> #alarm-modal:not(.hidden)) > .alarm-clock .colon .dot {
+    animation: none;
+}
+
 @keyframes blink {
     0%, 50% { opacity: 1; }
     51%, 100% { opacity: 0.3; }
@@ -301,13 +306,7 @@ body {
     border-radius: 6px;
     font-size: 13px;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.format-button:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: var(--text-light);
+    cursor: default;
 }
 
 .format-button.active-12h {
@@ -324,13 +323,8 @@ body {
     border-radius: 6px;
     font-size: 13px;
     font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    cursor: default;
     text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-}
-
-.sleep-button:hover {
-    background: linear-gradient(180deg, #6a7a8a 0%, #4d5d6d 100%);
 }
 
 /* Settings Button */
@@ -344,13 +338,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.settings-button:hover {
-    background: rgba(255, 255, 255, 0.2);
-    color: #aabbcc;
+    cursor: default;
 }
 
 .settings-button svg {
@@ -369,14 +357,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.quit-button:hover {
-    background: rgba(244, 67, 54, 0.2);
-    border-color: rgba(244, 67, 54, 0.6);
-    color: #ff6b6b;
+    cursor: default;
 }
 
 .quit-button svg {
@@ -386,12 +367,12 @@ body {
 
 /* ==================== SETTINGS PANEL ==================== */
 .settings-panel {
-    background: rgba(30, 40, 60, 0.98);
+    /* Die blinkende Uhr hinter dem Dialog nicht mitzeichnen. */
+    background: rgb(30, 40, 60);
     border-radius: 12px;
     padding: 25px;
     width: calc(100% - 70px);
     border: 1px solid rgba(255,255,255,0.1);
-    backdrop-filter: blur(10px);
     display: none;
     position: absolute;
     top: 50px;
@@ -447,13 +428,12 @@ body {
 
 .toggle-switch .slider {
     position: absolute;
-    cursor: pointer;
+    cursor: default;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
     background-color: #37474f;
-    transition: 0.3s;
     border-radius: 26px;
 }
 
@@ -465,7 +445,6 @@ body {
     left: 3px;
     bottom: 3px;
     background-color: white;
-    transition: 0.3s;
     border-radius: 50%;
 }
 
@@ -518,7 +497,7 @@ body {
     height: 18px;
     background: var(--accent-blue);
     border-radius: 50%;
-    cursor: pointer;
+    cursor: default;
 }
 
 .sleep-option input[type="time"] {
@@ -607,7 +586,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 6px;
     color: var(--text-light);
-    cursor: pointer;
+    cursor: default;
     font-size: 12px;
     padding: 7px 28px 7px 10px;
     background-image: linear-gradient(45deg, transparent 50%, var(--text-dim) 50%), linear-gradient(135deg, var(--text-dim) 50%, transparent 50%);
@@ -623,13 +602,7 @@ body {
     padding: 8px 16px;
     border-radius: 6px;
     font-size: 13px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.btn-add-alarm:hover {
-    background: #1976d2;
-    transform: translateY(-1px);
+    cursor: default;
 }
 
 /* Alarm Liste */
@@ -655,14 +628,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    cursor: default;
     border: 1px solid transparent;
-}
-
-.alarm-item:hover {
-    border-color: var(--accent-blue);
-    background: rgba(0, 30, 60, 0.8);
 }
 
 .alarm-item.disabled {
@@ -724,14 +691,13 @@ body {
 
 .toggle-slider {
     position: absolute;
-    cursor: pointer;
+    cursor: default;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
     background: #37474f;
     border-radius: 26px;
-    transition: all 0.3s ease;
 }
 
 .toggle-slider::before {
@@ -743,7 +709,6 @@ body {
     bottom: 3px;
     background: white;
     border-radius: 50%;
-    transition: all 0.3s ease;
 }
 
 .toggle-switch input:checked + .toggle-slider {
@@ -761,12 +726,11 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.8);
+    background: #181a1d;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1000;
-    backdrop-filter: blur(5px);
 }
 
 .modal.hidden {
@@ -801,13 +765,8 @@ body {
     border: none;
     color: var(--text-dim);
     font-size: 24px;
-    cursor: pointer;
-    transition: color 0.2s ease;
+    cursor: default;
     line-height: 1;
-}
-
-.btn-close:hover {
-    color: white;
 }
 
 /* Form Styles */
@@ -881,8 +840,7 @@ body {
     border-radius: 6px;
     background: rgba(0,0,0,0.3);
     border: 1px solid rgba(255,255,255,0.1);
-    cursor: pointer;
-    transition: all 0.2s ease;
+    cursor: default;
     font-size: 12px;
     font-weight: 600;
 }
@@ -909,8 +867,7 @@ body {
     color: var(--text-dim);
     font-size: 13px;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    cursor: default;
 }
 
 .repeat-type-btn:first-child {
@@ -920,10 +877,6 @@ body {
 .repeat-type-btn.active {
     background: var(--accent-blue);
     color: white;
-}
-
-.repeat-type-btn:hover:not(.active) {
-    background: rgba(255,255,255,0.05);
 }
 
 /* Once Badge */
@@ -955,12 +908,7 @@ body {
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 6px;
     color: white;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.btn-preview:hover {
-    background: var(--accent-blue);
+    cursor: default;
 }
 
 /* Volume Fade Control */
@@ -984,14 +932,14 @@ body {
     height: 18px;
     background: var(--accent-blue);
     border-radius: 50%;
-    cursor: pointer;
+    cursor: default;
 }
 
 .fade-checkbox {
     display: flex;
     align-items: center;
     gap: 6px;
-    cursor: pointer;
+    cursor: default;
     font-size: 13px;
     white-space: nowrap;
 }
@@ -1013,7 +961,7 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    cursor: pointer;
+    cursor: default;
 }
 
 .snooze-label input {
@@ -1062,12 +1010,7 @@ body {
     color: white;
     font-size: 14px;
     font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.btn-save:hover {
-    background: #1976d2;
+    cursor: default;
 }
 
 .btn-delete {
@@ -1077,13 +1020,7 @@ body {
     border-radius: 8px;
     color: #ef5350;
     font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.btn-delete:hover {
-    background: #ef5350;
-    color: white;
+    cursor: default;
 }
 
 .btn-delete.hidden {
@@ -1157,8 +1094,7 @@ body {
     border-radius: 8px;
     font-size: 16px;
     font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    cursor: default;
 }
 
 .btn-snooze {
@@ -1166,17 +1102,9 @@ body {
     color: white;
 }
 
-.btn-snooze:hover {
-    transform: scale(1.05);
-}
-
 .btn-dismiss {
     background: linear-gradient(180deg, #4caf50 0%, #388e3c 100%);
     color: white;
-}
-
-.btn-dismiss:hover {
-    transform: scale(1.05);
 }
 
 /* ==================== RESPONSIVE ==================== */
@@ -1213,22 +1141,21 @@ body {
 }
 
 /* Scrollbar Styling */
+.settings-panel::-webkit-scrollbar,
 .alarms-list::-webkit-scrollbar {
     width: 6px;
 }
 
+.settings-panel::-webkit-scrollbar-track,
 .alarms-list::-webkit-scrollbar-track {
     background: rgba(0,0,0,0.2);
     border-radius: 3px;
 }
 
+.settings-panel::-webkit-scrollbar-thumb,
 .alarms-list::-webkit-scrollbar-thumb {
     background: rgba(255,255,255,0.2);
     border-radius: 3px;
-}
-
-.alarms-list::-webkit-scrollbar-thumb:hover {
-    background: rgba(255,255,255,0.3);
 }
 
 /* Wake Helper Section */
@@ -1303,8 +1230,7 @@ body {
     border: none;
     font-size: 0.85rem;
     font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    cursor: default;
     width: 100%;
 }
 
@@ -1314,18 +1240,10 @@ body {
     border: 1px solid rgba(255, 149, 0, 0.3);
 }
 
-.btn-helper-install:hover {
-    background: rgba(255, 149, 0, 0.3);
-}
-
 .btn-helper-uninstall {
     background: rgba(255, 69, 58, 0.15);
     color: #ff453a;
     border: 1px solid rgba(255, 69, 58, 0.2);
-}
-
-.btn-helper-uninstall:hover {
-    background: rgba(255, 69, 58, 0.25);
 }
 
 .btn-helper-install:disabled,

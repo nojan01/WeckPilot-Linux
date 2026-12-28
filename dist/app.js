@@ -48,11 +48,24 @@ let sleepModeSettings = {
     isActive: false
 };
 
+let lastClockDisplay = null;
+
 /**
  * Uhrzeit aktualisieren
  */
 function updateClock() {
     const now = new Date();
+    const display = [now.getDay(), now.getHours(), now.getMinutes(), use24HourFormat].join(':');
+    if (display !== lastClockDisplay) {
+        renderClock(now);
+        lastClockDisplay = display;
+    }
+
+    // Auch zwischen Minutenwechseln den Bildschirm rechtzeitig aufwecken.
+    checkAlarms(now);
+}
+
+function renderClock(now) {
     let hours = now.getHours();
     const minutes = now.getMinutes();
     
@@ -89,9 +102,6 @@ function updateClock() {
     weekdayItems.forEach(item => {
         item.classList.toggle('active', item.dataset.day === currentDay);
     });
-    
-    // Alarme prüfen
-    checkAlarms(now);
 }
 
 /**
@@ -1084,7 +1094,11 @@ function savedUiScale() {
 async function applyUiScale(scale) {
     if (!tauriInvoke) return;
     try {
-        await tauriInvoke('set_ui_scale', { scale });
+        const clock = document.querySelector('.app-container > .alarm-clock');
+        const height = alarmModal.classList.contains('hidden')
+            ? Math.ceil(clock.getBoundingClientRect().height)
+            : 650;
+        await tauriInvoke('set_ui_scale', { scale, height });
     } catch (error) {
         console.warn('UI scale could not be applied:', error);
     }
@@ -1126,7 +1140,11 @@ function initUiScale() {
             applyUiScale(value);
         });
     }
-    if (scale !== 1) applyUiScale(scale);
+    // Die Uhr kann sich durch Schriftwechsel ändern. Nur den Inhalt beobachten,
+    // damit das Anpassen des Fensters keine weitere Größenänderung auslöst.
+    const fitWindow = () => applyUiScale(savedUiScale());
+    new ResizeObserver(fitWindow).observe(document.querySelector('.app-container > .alarm-clock'));
+    new MutationObserver(fitWindow).observe(alarmModal, { attributeFilter: ['class'] });
 }
 
 function init() {

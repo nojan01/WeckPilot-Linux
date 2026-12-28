@@ -193,7 +193,7 @@ fn next_wake_time(hour: u8, minute: u8) -> Result<(String, String), String> {
 // ============================================================
 
 /// Muss zur Fenstergroesse in `tauri.conf.json` passen.
-const BASE_WINDOW_SIZE: (f64, f64) = (700.0, 650.0);
+const CLOCK_WIDTH: f64 = 690.0;
 const UI_SCALES: [f64; 4] = [0.5, 0.75, 1.0, 1.25];
 
 fn validate_ui_scale(scale: f64) -> Result<f64, String> {
@@ -206,13 +206,13 @@ fn validate_ui_scale(scale: f64) -> Result<f64, String> {
 
 /// Zoomt die Oberflaeche und passt das Fenster an, damit nichts abgeschnitten wird.
 #[tauri::command]
-fn set_ui_scale(window: tauri::WebviewWindow, scale: f64) -> Result<(), String> {
+fn set_ui_scale(window: tauri::WebviewWindow, scale: f64, height: u32) -> Result<(), String> {
     let scale = validate_ui_scale(scale)?;
     window.set_zoom(scale).map_err(|e| e.to_string())?;
     window
         .set_size(tauri::LogicalSize::new(
-            BASE_WINDOW_SIZE.0 * scale,
-            BASE_WINDOW_SIZE.1 * scale,
+            (CLOCK_WIDTH * scale).ceil(),
+            (f64::from(height.clamp(300, 650)) * scale).ceil(),
         ))
         .map_err(|e| e.to_string())
 }
